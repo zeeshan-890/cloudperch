@@ -7,8 +7,8 @@ Command-line interface for the Cloud Platform.
 Build from source:
 
 ```bash
-git clone https://github.com/zeeshan-890/cloud-plateform
-cd cloud-plateform/apps/cli
+git clone https://github.com/zeeshan-890/cloudperch
+cd cloudperch/apps/cli
 go build -o perch .
 ```
 

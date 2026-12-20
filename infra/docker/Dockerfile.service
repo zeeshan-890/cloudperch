@@ -51,7 +51,7 @@ ARG SERVICE
 ARG VERSION=dev
 ARG COMMIT=unknown
 LABEL org.opencontainers.image.title="jp-${SERVICE}" \
-      org.opencontainers.image.source="https://github.com/zeeshan-890/cloud-plateform" \
+      org.opencontainers.image.source="https://github.com/zeeshan-890/cloudperch" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${COMMIT}"
 RUN apk add --no-cache ca-certificates tzdata && \

@@ -22,11 +22,11 @@ bootstrap token is required. Use the IP-only option only on trusted networks bec
 
 ```bash
 # domain mode: Let's Encrypt certificates, panel at https://panel.example.com, apps at https://<project>-<org>.apps.example.com
-curl -fsSL https://raw.githubusercontent.com/zeeshan-890/cloud-plateform/main/install.sh | \
+curl -fsSL https://raw.githubusercontent.com/zeeshan-890/cloudperch/main/install.sh | \
   bash -s -- --domain apps.example.com --panel-domain panel.example.com --email you@example.com
 
 # IP mode: http only, apps at <project>-<org>.<ip-with-dashes>.sslip.io, panel at http://<ip> and http://<ip>:3000
-curl -fsSL https://raw.githubusercontent.com/zeeshan-890/cloud-plateform/main/install.sh | bash -s -- --ip-only
+curl -fsSL https://raw.githubusercontent.com/zeeshan-890/cloudperch/main/install.sh | bash -s -- --ip-only
 ```
 
 From a checkout: `./install.sh [options]`. Options (`--help` lists all):

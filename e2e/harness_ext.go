@@ -484,7 +484,7 @@ func (e *Env) DNS(t testing.TB, args string) {
 	t.Helper()
 	repo := os.Getenv("E2E_REMOTE_REPO")
 	if repo == "" {
-		t.Skip("E2E_REMOTE_REPO (path of the cloud-plateform checkout on the server, containing scripts/e2e-dns.sh) not set")
+		t.Skip("E2E_REMOTE_REPO (path of the cloudperch checkout on the server, containing scripts/e2e-dns.sh) not set")
 	}
 	e.Run(t, "cd "+repo+" && ./scripts/e2e-dns.sh "+args)
 	time.Sleep(4 * time.Second) // coredns auto reload is 2s

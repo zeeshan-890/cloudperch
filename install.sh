@@ -2,7 +2,7 @@
 # ==============================================================================
 # CloudPerch - single-server installer (Linux: Oracle Linux/RHEL/Rocky/Alma/Fedora, Debian, Ubuntu; x86_64 + arm64)
 #
-#   curl -fsSL https://raw.githubusercontent.com/zeeshan-890/cloud-plateform/main/install.sh | bash -s -- [options]
+#   curl -fsSL https://raw.githubusercontent.com/zeeshan-890/cloudperch/main/install.sh | bash -s -- [options]
 #   ./install.sh [options]                       (from a checkout)
 #
 # Options
@@ -15,9 +15,9 @@
 #   --registration MODE    closed | invite (default) | open
 #   --tier TIER            auto (default) | small | medium | large | xlarge
 #   --monitoring           also start prometheus/grafana/loki/tempo/promtail
-#   --dir PATH             checkout location when run via curl|bash (default: $HOME/cloud-plateform)
+#   --dir PATH             checkout location when run via curl|bash (default: $HOME/cloudperch, or an existing $HOME/cloud-plateform)
 #   --ref REF              git branch/tag to install (default: main)
-#   --repo URL             git repository to clone (default: https://github.com/zeeshan-890/cloud-plateform.git)
+#   --repo URL             git repository to clone (default: https://github.com/zeeshan-890/cloudperch.git)
 #   --skip-docker          do not install Docker (fail if missing)
 #   --skip-firewall        do not touch the host firewall
 #   --no-update            do not git pull an existing checkout
@@ -29,7 +29,7 @@
 # ==============================================================================
 set -Eeuo pipefail
 
-JP_REPO_DEFAULT="https://github.com/zeeshan-890/cloud-plateform.git"
+JP_REPO_DEFAULT="https://github.com/zeeshan-890/cloudperch.git"
 
 # ----------------------------------------------------------------------------- helpers
 c_off=$'\033[0m'; c_red=$'\033[31m'; c_grn=$'\033[32m'; c_ylw=$'\033[33m'; c_cyn=$'\033[36m'
@@ -327,7 +327,10 @@ locate_repo() {
     fi
     return 0
   fi
-  INSTALL_DIR="${INSTALL_DIR:-$HOME/cloud-plateform}"
+  if [[ -z "$INSTALL_DIR" ]]; then
+    # servers installed before the rename keep their existing checkout (its origin redirects to the new repository)
+    if [[ -d "$HOME/cloud-plateform/.git" ]]; then INSTALL_DIR="$HOME/cloud-plateform"; else INSTALL_DIR="$HOME/cloudperch"; fi
+  fi
   if [[ -d "$INSTALL_DIR/.git" ]]; then
     log "updating $INSTALL_DIR"
     if [[ "$NO_UPDATE" != true ]]; then

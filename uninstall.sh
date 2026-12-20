@@ -43,10 +43,11 @@ jp_compose --profile '*' config --quiet
 imgs=()
 if ((IMAGES)); then
   prefix="${JP_IMAGE_REGISTRY:-$(env_get JP_IMAGE_REGISTRY || true)}"
-  prefix="${prefix:-ghcr.io/zeeshan-890/cloud-plateform}"
+  prefix="${prefix:-ghcr.io/zeeshan-890/cloudperch}"
+  legacy_prefix="ghcr.io/zeeshan-890/cloud-plateform" # images pulled before the repository was renamed
   images="$(jp_compose --profile '*' config --images)"
   while read -r image; do
-    if [[ "$image" == "$prefix/"* || "$image" == jp-minio:* ]]; then imgs+=("$image"); fi
+    if [[ "$image" == "$prefix/"* || "$image" == "$legacy_prefix/"* || "$image" == jp-minio:* ]]; then imgs+=("$image"); fi
   done <<<"$images"
   services="$(jp_compose --profile '*' config --services)"
   while read -r svc; do imgs+=("jp-rollback/$svc:previous"); done <<<"$services"

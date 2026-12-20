@@ -26,7 +26,7 @@ export BACKUP_PASSPHRASE
 scripts/backup.sh                                   # encrypt env.backup
 unset BACKUP_PASSPHRASE
 scripts/backup.sh --with-tenant-volumes
-# nightly (cron):  15 3 * * *  cd /srv/cloud-plateform && scripts/backup.sh --quiet --keep 7
+# nightly (cron):  15 3 * * *  cd /srv/cloudperch && scripts/backup.sh --quiet --keep 7
 ```
 
 The passphrase encrypts only the environment file. Protect the entire backup, including databases, certificates

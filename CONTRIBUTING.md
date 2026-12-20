@@ -8,15 +8,15 @@ Read the [README](README.md) for the project scope, [development guide](docs/DEV
 
 ## Find something to work on
 
-Look for issues labelled [`good first issue`](https://github.com/zeeshan-890/cloud-plateform/labels/good%20first%20issue) or [`help wanted`](https://github.com/zeeshan-890/cloud-plateform/labels/help%20wanted), or pick an item from the [roadmap](docs/ROADMAP.md) and open an issue for it. Comment on an issue before starting so two people do not do the same work. [Governance](GOVERNANCE.md) explains how decisions are made.
+Look for issues labelled [`good first issue`](https://github.com/zeeshan-890/cloudperch/labels/good%20first%20issue) or [`help wanted`](https://github.com/zeeshan-890/cloudperch/labels/help%20wanted), or pick an item from the [roadmap](docs/ROADMAP.md) and open an issue for it. Comment on an issue before starting so two people do not do the same work. [Governance](GOVERNANCE.md) explains how decisions are made.
 
 ## Set up a development environment
 
 Use Git, Go 1.27, Node.js 22, and Docker with Compose v2. On Windows, use Git Bash or WSL for shell scripts. The dashboard is under `apps/dashboard` and Go modules are listed in `go.work`. The `e2e` module is separate.
 
 ```bash
-git clone https://github.com/zeeshan-890/cloud-plateform.git
-cd cloud-plateform
+git clone https://github.com/zeeshan-890/cloudperch.git
+cd cloudperch
 cd apps/dashboard && npm ci && cd ../..
 scripts/jp-up.sh --dev --wait
 ```

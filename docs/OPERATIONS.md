@@ -1,6 +1,6 @@
 # Operations
 
-All commands run from the checkout (default `~/cloud-plateform`). `scripts/jp-compose.sh` is `docker compose` with the correct
+All commands run from the checkout (default `~/cloudperch`). `scripts/jp-compose.sh` is `docker compose` with the correct
 `-f`/`--env-file` arguments for this install.
 
 ## Ports

@@ -2,7 +2,7 @@
 
 > CloudPerch was previously called JP Cloud. Server-side names keep the `jp` prefix (`JP_*` settings, Docker network and volume names, `jp_pat_` tokens, `scripts/jp-*.sh`) so that existing installations upgrade without losing data. An existing `jp.yaml` still works.
 
-[![CI](https://github.com/zeeshan-890/cloud-plateform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zeeshan-890/cloud-plateform/actions/workflows/ci.yml)
+[![CI](https://github.com/zeeshan-890/cloudperch/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zeeshan-890/cloudperch/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -14,11 +14,11 @@ The control plane runs on **one Linux server** (x86_64 or arm64, at least 4 GB R
 
 ```bash
 # with a domain: needs DNS  A panel.example.com  and  A *.apps.example.com  pointing at the server
-curl -fsSL https://raw.githubusercontent.com/zeeshan-890/cloud-plateform/main/install.sh | \
+curl -fsSL https://raw.githubusercontent.com/zeeshan-890/cloudperch/main/install.sh | \
   bash -s -- --domain apps.example.com --panel-domain panel.example.com --email you@example.com
 
 # without a domain (plain http on the server IP, apps under <ip-with-dashes>.sslip.io)
-curl -fsSL https://raw.githubusercontent.com/zeeshan-890/cloud-plateform/main/install.sh | bash -s -- --ip-only
+curl -fsSL https://raw.githubusercontent.com/zeeshan-890/cloudperch/main/install.sh | bash -s -- --ip-only
 ```
 
 The installer installs Docker (Oracle Linux/RHEL family, Debian, Ubuntu), generates every secret into a `chmod 600` `.env`,

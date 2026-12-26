@@ -6,8 +6,8 @@ use (
 	./apps/cli
 	./packages/events
 	./packages/go-common
-	./services/ai
 	./services/addon
+	./services/ai
 	./services/build
 	./services/certificate
 	./services/database

@@ -6,9 +6,9 @@ require (
 	github.com/alicebob/miniredis/v2 v2.32.1
 	github.com/google/uuid v1.6.0
 	github.com/jackc/pgx/v5 v5.9.2
+	github.com/redis/go-redis/v9 v9.7.3
 	github.com/zeeshan-890/cloudperch/packages/events v0.0.0
 	github.com/zeeshan-890/cloudperch/packages/go-common v0.0.0
-	github.com/redis/go-redis/v9 v9.7.3
 )
 
 require (
@@ -20,8 +20,8 @@ require (
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
 	github.com/jackc/puddle/v2 v2.2.2 // indirect
 	github.com/yuin/gopher-lua v1.1.1 // indirect
-	golang.org/x/sync v0.22.0 // indirect
-	golang.org/x/text v0.41.0 // indirect
+	golang.org/x/sync v0.25.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )
 
 replace github.com/zeeshan-890/cloudperch/packages/go-common => ../../packages/go-common

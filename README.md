@@ -52,6 +52,20 @@ What it does **not** do: multi-node clusters, autoscaling, managed backups of te
 SSO, or a hardened multi-tenant boundary comparable to a VM per tenant.
 [docs/FEATURE_STATUS.md](docs/FEATURE_STATUS.md) lists every feature with the test that verifies it.
 
+## Screenshots
+
+**Projects** — each project with its deployment status and system address.
+
+![Projects](docs/images/projects.jpg)
+
+**A deployment's build log** — real-time `docker build` output, framework auto-detection included.
+
+![A deployment's build log](docs/images/deployment-build-log.jpg)
+
+**Domains** — the auto-generated system subdomain, routed and active.
+
+![Domains](docs/images/domains.jpg)
+
 ## Layout
 
 | Path | Contents |

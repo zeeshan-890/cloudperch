@@ -1,29 +1,19 @@
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 
-/** CloudPerch mark: a 1U rack unit with a status lamp. */
-export function BrandMark({ size = 34 }: { size?: number }) {
+/** CloudPerch mark: the bird-on-a-rack-shelf badge. Keeps its own navy/white/accent colors in both themes. */
+export function BrandMark({ size = 34, className }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="bm-plate" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--plate-1)" />
-          <stop offset="1" stopColor="var(--plate-3)" />
-        </linearGradient>
-        <radialGradient id="bm-led" cx="35%" cy="30%" r="80%">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.9" />
-          <stop offset="0.35" stopColor="var(--accent-hi)" />
-          <stop offset="1" stopColor="var(--accent-lo)" />
-        </radialGradient>
-      </defs>
-      <rect x="2" y="4" width="36" height="32" rx="6" fill="url(#bm-plate)" stroke="var(--plate-edge)" />
-      <rect x="2.5" y="4.5" width="35" height="31" rx="5.5" fill="none" stroke="var(--plate-hi)" />
-      <circle cx="7" cy="9" r="1.4" fill="var(--screw-2)" />
-      <circle cx="33" cy="9" r="1.4" fill="var(--screw-2)" />
-      <circle cx="7" cy="31" r="1.4" fill="var(--screw-2)" />
-      <circle cx="33" cy="31" r="1.4" fill="var(--screw-2)" />
-      <path d="M12 14h16M12 18h16M12 22h10" stroke="var(--ink)" strokeOpacity="0.55" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="27" cy="26" r="3.6" fill="url(#bm-led)" />
-    </svg>
+    <Image
+      src="/icon-192.png"
+      alt=""
+      aria-hidden="true"
+      width={size}
+      height={size}
+      unoptimized
+      className={cn("shrink-0", className)}
+      style={{ width: size, height: size, borderRadius: size * 0.22 }}
+    />
   );
 }
 

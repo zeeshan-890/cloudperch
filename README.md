@@ -1,4 +1,8 @@
+<img src="assets/brand/cloudperch-logo.png" alt="CloudPerch logo" width="88" align="left">
+
 # CloudPerch
+
+<br clear="left">
 
 > CloudPerch was previously called JP Cloud. Server-side names keep the `jp` prefix (`JP_*` settings, Docker network and volume names, `jp_pat_` tokens, `scripts/jp-*.sh`) so that existing installations upgrade without losing data. An existing `jp.yaml` still works.
 

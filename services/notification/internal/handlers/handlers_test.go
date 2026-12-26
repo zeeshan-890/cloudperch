@@ -71,6 +71,14 @@ func (s *fakeSMTP) addr() (string, string) {
 	return h, p
 }
 
+// setFailNext is the synchronized way to set failNext after construction: serve reads it under
+// s.mu, and the accept loop may already be running by the time a test sets this field.
+func (s *fakeSMTP) setFailNext(n int) {
+	s.mu.Lock()
+	s.failNext = n
+	s.mu.Unlock()
+}
+
 func (s *fakeSMTP) serve(c net.Conn) {
 	defer c.Close()
 	_ = c.SetDeadline(time.Now().Add(10 * time.Second))
@@ -261,7 +269,7 @@ func TestStartTLSRefusedWhenServerLacksIt(t *testing.T) {
 
 func TestRetriesWithBackoffThenSucceeds(t *testing.T) {
 	s := newFakeSMTP(t, nil)
-	s.failNext = 2
+	s.setFailNext(2)
 	setSMTPEnv(t, s, "none")
 	h, srv := newHandler(t, mailer.SMTP{})
 	post(t, srv.URL, `{"type":"org.invite","email":"bob@example.com","token":"t","role":"viewer"}`)

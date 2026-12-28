@@ -43,11 +43,14 @@ func NewHandler(cfg Config, log *slog.Logger) http.Handler {
 		IdleConnTimeout:     60 * time.Second,
 	}
 	s.proxy = &httputil.ReverseProxy{
-		Director: func(r *http.Request) {
-			r.URL.Scheme = "http"
-			r.URL.Host = "docker"
-			r.Host = "docker"
-			r.Header.Del(tokenHeader)
+		Rewrite: func(pr *httputil.ProxyRequest) {
+			pr.Out.URL.Scheme = "http"
+			pr.Out.URL.Host = "docker"
+			pr.Out.Host = "docker"
+			pr.SetXForwarded() 
+			pr.Out.Header.Del("X-Forwarded-Host") 
+			pr.Out.Header.Del("X-Forwarded-Proto")		
+			pr.Out.Header.Del(tokenHeader)
 		},
 		Transport:     s.tr,
 		FlushInterval: -1,

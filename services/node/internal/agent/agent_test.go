@@ -61,6 +61,43 @@ func do(t *testing.T, method, url, body string, tok string) *http.Response {
 	return resp
 }
 
+func TestProxyForwardedHeaders(t *testing.T) {
+	var got http.Header
+	a := newAgent(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = r.Header.Clone()
+		w.WriteHeader(http.StatusOK)
+	}))
+	req, err := http.NewRequest(http.MethodGet, a.URL+"/version", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set(tokenHeader, testToken)
+	req.Header.Set("X-Forwarded-For", "203.0.113.10")
+	req.Header.Set("X-Forwarded-Host", "spoofed.example")
+	req.Header.Set("X-Forwarded-Proto", "https")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	_, _ = io.Copy(io.Discard, resp.Body)
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d, want %d", resp.StatusCode, http.StatusOK)
+	}
+	if v, want := got.Get("X-Forwarded-For"), "203.0.113.10, 127.0.0.1"; v != want {
+		t.Errorf("X-Forwarded-For = %q, want %q", v, want)
+	}
+	if v := got.Get("X-Forwarded-Host"); v != "" {
+		t.Errorf("X-Forwarded-Host = %q, want empty", v)
+	}
+	if v := got.Get("X-Forwarded-Proto"); v != "" {
+		t.Errorf("X-Forwarded-Proto = %q, want empty", v)
+	}
+	if v := got.Get(tokenHeader); v != "" {
+		t.Errorf("%s = %q, want empty", tokenHeader, v)
+	}
+}
+
 func TestLoadConfig(t *testing.T) {
 	env := map[string]string{}
 	get := func(k string) string { return env[k] }
